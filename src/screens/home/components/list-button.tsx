@@ -8,7 +8,6 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { ClipPath, Defs, Ellipse, G, Rect } from "react-native-svg";
-import { CurrentLessonIcon } from "./current-lesson-icon";
 
 export type SvgButtonVariant = keyof typeof SVG_BUTTON_COLOR_SETS;
 
@@ -51,7 +50,7 @@ const GLOSS_BOTTOM_Y = 50;
 const GLOSS_BOTTOM_H = 26;
 const AnimatedEllipse = Animated.createAnimatedComponent(Ellipse);
 const AnimatedGroup = Animated.createAnimatedComponent(G);
-
+const AnimatedRect = Animated.createAnimatedComponent(Rect);
 export const SvgButton = React.memo(
   ({
     size = 70,
@@ -96,6 +95,7 @@ export const SvgButton = React.memo(
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={onPress}
+        shouldRasterizeIOS={true}
         style={{
           width: size,
           height: size,
@@ -135,10 +135,7 @@ export const SvgButton = React.memo(
 
           {/* 3. Universal "Whitish" Gloss Stripes */}
           {/* Using rgba(255, 255, 255, 0.3) creates a perfect glossy sheen on ANY color */}
-          <AnimatedGroup
-            animatedProps={groupAnimatedProps}
-            clipPath={`url(#${clipId})`}
-          >
+          <AnimatedGroup clipPath={`url(#${clipId})`}>
             <Rect
               x={GLOSS_X}
               y={GLOSS_TOP_Y}
@@ -158,30 +155,19 @@ export const SvgButton = React.memo(
           </AnimatedGroup>
 
           {/* 4. Center icon */}
-          <AnimatedGroup animatedProps={iconFollowFaceProps}>
-            <G transform={`translate(${BUTTON_CENTER_X} ${FACE_BASE_CY})`}>
-              <G
-                transform={`scale(${ICON_SCALE}) translate(${-STAR_VB_W / 2} ${-STAR_VB_H / 2})`}
-              >
-                {isCurrentLesson ? (
-                  <CurrentLessonIcon
-                    IconComponent={IconComponent}
-                    color={resolvedIconColor}
-                    width={STAR_VB_W}
-                    height={STAR_VB_H}
-                  />
-                ) : (
-                  <IconComponent
-                    fill={resolvedIconColor}
-                    stroke={resolvedIconColor}
-                    strokeWidth={1}
-                    width={STAR_VB_W}
-                    height={STAR_VB_H}
-                  />
-                )}
-              </G>
+          {/* <G transform={`translate(${BUTTON_CENTER_X} ${FACE_BASE_CY})`}>
+            <G
+              transform={`scale(${ICON_SCALE}) translate(${-STAR_VB_W / 2} ${-STAR_VB_H / 2})`}
+            >
+              <IconComponent
+                fill={resolvedIconColor}
+                stroke={resolvedIconColor}
+                strokeWidth={1}
+                width={STAR_VB_W}
+                height={STAR_VB_H}
+              />
             </G>
-          </AnimatedGroup>
+          </G> */}
         </Svg>
       </Pressable>
     );

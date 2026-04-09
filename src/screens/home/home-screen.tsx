@@ -259,7 +259,8 @@ export const HomeScreen = () => {
         ListFooterComponent={ListFooter}
         contentContainerStyle={[styles.listContainer, { paddingBottom: 0 }]}
         stickySectionHeadersEnabled={false}
-        estimatedItemSize={80}
+        estimatedItemSize={75}
+        recycleItems
         onViewableItemsChanged={onViewableItemsChanged}
       />
       <LessonPressPopup
