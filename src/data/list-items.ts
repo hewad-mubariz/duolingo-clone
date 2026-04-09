@@ -63,21 +63,69 @@ const sectionConfigs: Array<{
   theme: SectionTheme;
   displayTheme: SectionTheme;
 }> = [
+  // --- UNLOCKED / COMPLETED UNITS ---
   {
     title: "Unit 1: Describe the weather",
     theme: "green",
     displayTheme: "green",
   },
   { title: "Unit 2: Shop at market", theme: "purple", displayTheme: "purple" },
-  { title: "Unit 3: Talk about family", theme: "blue", displayTheme: "blue" },
+
+  // --- LOCKED UNITS (Theme is gray, but sticky headers keep their color) ---
+  { title: "Unit 3: Talk about family", theme: "gray", displayTheme: "blue" },
   {
     title: "Unit 4: Order at restaurant",
-    theme: "yellow",
+    theme: "gray",
     displayTheme: "yellow",
   },
   { title: "Unit 5: Navigate the city", theme: "gray", displayTheme: "green" },
   { title: "Unit 6: Discuss hobbies", theme: "gray", displayTheme: "purple" },
   { title: "Unit 7: Plan a vacation", theme: "gray", displayTheme: "blue" },
+  { title: "Unit 8: Talk about work", theme: "gray", displayTheme: "yellow" },
+  {
+    title: "Unit 9: Discuss your routine",
+    theme: "gray",
+    displayTheme: "green",
+  },
+  { title: "Unit 10: Express feelings", theme: "gray", displayTheme: "purple" },
+  { title: "Unit 11: Talk about health", theme: "gray", displayTheme: "blue" },
+  {
+    title: "Unit 12: Describe your home",
+    theme: "gray",
+    displayTheme: "yellow",
+  },
+  {
+    title: "Unit 13: Discuss travel plans",
+    theme: "gray",
+    displayTheme: "green",
+  },
+  {
+    title: "Unit 14: Talk about the past",
+    theme: "gray",
+    displayTheme: "purple",
+  },
+  { title: "Unit 15: Express opinions", theme: "gray", displayTheme: "blue" },
+  {
+    title: "Unit 16: Describe memories",
+    theme: "gray",
+    displayTheme: "yellow",
+  },
+  {
+    title: "Unit 17: Talk about the future",
+    theme: "gray",
+    displayTheme: "green",
+  },
+  {
+    title: "Unit 18: Discuss relationships",
+    theme: "gray",
+    displayTheme: "purple",
+  },
+  { title: "Unit 19: Talk about culture", theme: "gray", displayTheme: "blue" },
+  {
+    title: "Unit 20: Describe technology",
+    theme: "gray",
+    displayTheme: "yellow",
+  },
 ];
 
 const CURRENT_USER_LEVEL = 45;

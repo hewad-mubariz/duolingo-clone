@@ -1,5 +1,4 @@
 import {
-  Chest,
   LessonBook,
   LessonDumbbell,
   LessonGame,
@@ -7,15 +6,12 @@ import {
   LessonMicrophone,
   LessonStar,
   LessonVideo,
-  NavBarChest,
 } from "@/constants/icons";
 import { LessonListItem } from "@/data/list-items";
 import useRiveCharacters from "@/hooks/useRiveCharacters";
-import { RiveFile, RiveView } from "@rive-app/react-native";
+import { RiveFile } from "@rive-app/react-native";
 import React, { useMemo, useRef } from "react";
-import { Pressable, useWindowDimensions, View } from "react-native";
-import { FirstItemSparkles } from "./first-item-sparkles";
-import { LessonProgressRing } from "./lesson-progress-ring";
+import { useWindowDimensions, View } from "react-native";
 import { SVG_BUTTON_COLOR_SETS, SvgButton } from "./list-button";
 
 const LESSON_BUTTON_SIZE = 80;
@@ -74,11 +70,19 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
   const buttonAnchorRef = useRef<View>(null);
   const amplitude = width * CURVE_AMPLITUDE_RATIO;
 
-  const { globalIndex, type, sectionTheme, isCurrent, progressSegments } = item;
+  const {
+    globalIndex,
+    sectionItemIndex,
+    type,
+    sectionTheme,
+    isCurrent,
+    progressSegments,
+  } = item;
 
   const xOffset = getDynamicOffset(globalIndex, amplitude);
   const isPeak = globalIndex % 4 === 2;
-  const characterAnchorX = xOffset * -1.8;
+  const showCharacterForItem = isPeak && type !== "gift" && type !== "cup";
+  const characterAnchorX = xOffset * -1.6;
   const isGrayInProgress = isCurrent && sectionTheme === "gray";
   const buttonColor =
     type === "cup" ? "yellow" : isGrayInProgress ? "mint" : sectionTheme;
@@ -86,15 +90,12 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
   const popupRimColor = SVG_BUTTON_COLOR_SETS[buttonColor].rim;
   const iconColorOverride =
     globalIndex === 0 ? "#B26A00" : isGrayInProgress ? "white" : undefined;
-
   /** * PERFORMANCE WARNING:
-   loading all rive files within individual list items is not a good idea 
-   so normally you will have these hosted somewhere and you will fetch them on demand
-   */
-  const { duoRiveFile, girlRiveFile, manRiveFile } = useRiveCharacters();
+   loading all rive files within individual list items
+   */ const { duoRiveFile, girlRiveFile, manRiveFile } = useRiveCharacters();
 
   const selectedRiveFile = useMemo(() => {
-    if (!isPeak) return undefined;
+    if (!showCharacterForItem) return undefined;
 
     if (globalIndex === 2) {
       return girlRiveFile;
@@ -105,7 +106,13 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
     const pseudoRandomIndex = (globalIndex * 17) % characters.length;
 
     return characters[pseudoRandomIndex];
-  }, [isPeak, globalIndex, duoRiveFile, girlRiveFile, manRiveFile]);
+  }, [
+    showCharacterForItem,
+    globalIndex,
+    duoRiveFile,
+    girlRiveFile,
+    manRiveFile,
+  ]);
 
   const handlePress = () => {
     buttonAnchorRef.current?.measureInWindow((x, y, itemWidth, itemHeight) => {
@@ -126,7 +133,7 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
   return (
     <View className={`justify-center items-center h-[${ITEM_SLOT_HEIGHT}]`}>
       {/* THE CHARACTER/PROP */}
-      {isPeak && (
+      {/* {showCharacterForItem && (
         <View
           pointerEvents="none"
           style={{
@@ -146,13 +153,13 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
             />
           )}
         </View>
-      )}
+      )} */}
 
       <View
         ref={buttonAnchorRef}
         style={{ zIndex: 2, transform: [{ translateX: xOffset }] }}
       >
-        {globalIndex === 0 ? (
+        {/* {globalIndex === 0 ? (
           <FirstItemSparkles size={LESSON_BUTTON_SIZE} />
         ) : null}
         {isCurrent ? (
@@ -170,39 +177,16 @@ export const ListItem = ({ item, onPressMeasure }: ListItemProps) => {
               progressSegments={progressSegments}
             />
           </View>
-        ) : null}
+        ) : null} */}
 
-        {type === "gift" ? (
-          <Pressable
-            onPress={handlePress}
-            style={{
-              width: LESSON_BUTTON_SIZE,
-              height: LESSON_BUTTON_SIZE,
-              alignItems: "center",
-              justifyContent: "center",
-              marginTop: -4,
-            }}
-          >
-            {sectionTheme === "gray" ? (
-              <Chest width={CHEST_VISUAL_SIZE} height={CHEST_VISUAL_SIZE} />
-            ) : (
-              <NavBarChest
-                width={CHEST_VISUAL_SIZE}
-                height={CHEST_VISUAL_SIZE}
-              />
-            )}
-          </Pressable>
-        ) : (
-          // TODO:: this has to be optimized it causes frame drops during scrolling
-          <SvgButton
-            isCurrentLesson={isCurrent}
-            size={LESSON_BUTTON_SIZE}
-            onPress={handlePress}
-            variant={buttonColor}
-            IconComponent={LESSON_ICON_MAP[type]}
-            iconColor={iconColorOverride}
-          />
-        )}
+        <SvgButton
+          isCurrentLesson={isCurrent}
+          size={LESSON_BUTTON_SIZE}
+          onPress={handlePress}
+          variant={buttonColor}
+          IconComponent={LESSON_ICON_MAP[type]}
+          iconColor={iconColorOverride}
+        />
       </View>
     </View>
   );
